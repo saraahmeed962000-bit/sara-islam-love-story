@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Sara & Islam ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+color:#5b1230;
+background:linear-gradient(135deg,#fff0f5,#ffd6e5,#fff7fb,#ffc9dc);
+background-size:400% 400%;
+animation:bgMove 12s ease infinite;
+overflow-x:hidden;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+/* ❤️ القلوب الطائرة */
+.floating-heart{
+position:fixed;
+bottom:-60px;
+font-size:22px;
+pointer-events:none;
+z-index:200;
+animation:floatHeart linear forwards;
+}
+
+@keyframes floatHeart{
+0%{transform:translateY(0) translateX(0) rotate(0);opacity:0}
+15%{opacity:.8}
+100%{
+transform:translateY(-110vh) translateX(var(--move)) rotate(360deg);
+opacity:0;
+}
+}
+
+/* 🔐 شاشة الدخول */
+.screen{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+
+.card{
+width:min(92vw,430px);
+background:rgba(255,250,252,.97);
+border-radius:32px;
+padding:30px;
+text-align:center;
+box-shadow:0 20px 60px rgba(139,23,64,.22);
+animation:cardAppear 1.2s ease;
+}
+
+@keyframes cardAppear{
+from{opacity:0;transform:scale(.7) translateY(40px)}
+to{opacity:1;transform:scale(1) translateY(0)}
+}
+
+.lock{
+font-size:65px;
+animation:lockPulse 1.5s infinite;
+}
+
+@keyframes lockPulse{
+50%{transform:scale(1.15) rotate(4deg)}
+}
+
+.title{
+font-size:30px;
+font-weight:800;
+margin:10px;
+}
+
+.sub{
+font-size:17px;
+margin:15px 0 22px;
+}
+
+input{
+width:100%;
+padding:16px;
+border:2px solid #d51b57;
+border-radius:30px;
+text-align:center;
+font-size:17px;
+outline:none;
+background:white;
+}
+
+button{
+width:100%;
+margin-top:14px;
+padding:16px;
+border:0;
+border-radius:30px;
+background:#cf164f;
+color:white;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+button:active{
+transform:scale(.95);
+}
+
+.err{
+color:#c3134b;
+min-height:25px;
+margin-top:10px;
+}
+
+/* 💕 القصة */
+#story{
+display:none;
+max-width:700px;
+margin:auto;
+padding:20px;
+}
+
+.hero{
+min-height:80vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+animation:heroAppear 2s ease;
+}
+
+@keyframes heroAppear{
+from{opacity:0;transform:translateY(60px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.hero-heart{
+font-size:75px;
+animation:heartbeat 1.3s infinite;
+}
+
+@keyframes heartbeat{
+0%,100%{transform:scale(1)}
+50%{transform:scale(1.25)}
+}
+
+.hero h1{
+font-size:48px;
+margin:10px 0;
+background:linear-gradient(90deg,#c41450,#ff4f91,#9d1748);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.hero p{
+font-size:20px;
+}
+
+/* 💌 الأقسام */
+.section{
+background:rgba(255,250,252,.94);
+border-radius:28px;
+padding:24px;
+margin:25px 0;
+box-shadow:0 12px 35px rgba(139,23,64,.12);
+opacity:0;
+transform:translateY(60px);
+transition:opacity 1s ease,transform 1s ease;
+}
+
+.section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.section h2{
+text-align:center;
+font-size:25px;
+margin-bottom:20px;
+}
+
+/* ✍️ الرسالة */
+.letter{
+font-size:19px;
+line-height:2;
+text-align:right;
+white-space:pre-line;
+min-height:300px;
+}
+
+.cursor{
+display:inline-block;
+width:3px;
+height:23px;
+background:#cf164f;
+margin-right:3px;
+animation:cursorBlink .7s infinite;
+vertical-align:middle;
+}
+
+@keyframes cursorBlink{
+50%{opacity:0}
+}
+
+/* 📸 الصور */
+.gallery{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px;
+}
+
+.photo{
+width:100%;
+aspect-ratio:1;
+object-fit:cover;
+border-radius:22px;
+opacity:0;
+box-shadow:0 8px 25px rgba(91,18,48,.18);
+}
+
+.photo.show{
+opacity:1;
+animation:
+photoEntrance 1.2s ease,
+photoFloat 4s ease-in-out infinite 1.2s;
+}
+
+@keyframes photoEntrance{
+0%{
+opacity:0;
+transform:scale(.3) rotate(-20deg);
+filter:blur(10px);
+}
+70%{
+transform:scale(1.08) rotate(4deg);
+}
+100%{
+opacity:1;
+transform:scale(1) rotate(0);
+filter:blur(0);
+}
+}
+
+@keyframes photoFloat{
+0%,100%{
+transform:translateY(0) rotate(0);
+}
+50%{
+transform:translateY(-10px) rotate(2deg);
+}
+}
+
+/* 🎵 الأغنية */
+.music{
+text-align:center;
+}
+
+.music-icon{
+font-size:55px;
+animation:musicPulse 1s infinite;
+}
+
+@keyframes musicPulse{
+50%{transform:scale(1.2) rotate(5deg)}
+}
+
+audio{
+width:100%;
+margin-top:15px;
+}
+
+/* 🤍 النهاية */
+.final{
+min-height:80vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+background:linear-gradient(145deg,#fffafd,#ffe5ef,#ffd0e1);
+border-radius:35px;
+margin-top:30px;
+padding:35px 20px;
+box-shadow:0 15px 45px rgba(139,23,64,.15);
+}
+
+.final-heart{
+font-size:70px;
+animation:heartbeat 1.4s infinite;
+}
+
+.final-date{
+letter-spacing:5px;
+color:#a1164b;
+margin:15px 0;
+}
+
+.final h2{
+font-size:34px;
+line-height:1.7;
+}
+
+.final p{
+font-size:21px;
+line-height:2;
+}
+
+@media(max-width:500px){
+.hero h1{font-size:40px}
+.letter{font-size:17px}
+.gallery{gap:9px}
+.section{padding:18px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔐 شاشة الدخول -->
+<div id="login" class="screen">
+
+<div class="card">
+
+<div class="lock">🔐</div>
+
+<div class="title">
+Enter Password
+</div>
+
+<div class="sub">
+💝 Unlock Sara Eslam's Love Story
+</div>
+
+<input
+id="pass"
+type="password"
+placeholder="أدخل كلمة السر..."
+>
+
+<button onclick="unlock()">
+Unlock 🔓
+</button>
+
+<div id="err" class="err"></div>
+
+<div>💖 ❤️ ✨ ❤️ 💖</div>
+
+</div>
+</div>
+
+
+<!-- ❤️ القصة -->
+<main id="story">
+
+<section class="hero">
+
+<div class="hero-heart">💗</div>
+
+<h1>Sara & Eslam</h1>
+
+<p>من يوم 12/12/2025 بدأت حكايتنا ❤️</p>
+
+<p>↓ انزل لتكمل الحكاية ↓</p>
+
+</section>
+
+
+<!-- 💌 الرسالة -->
+<section class="section">
+
+<h2>💌 من سارة لإسلام</h2>
+
+<p id="loveMessage" class="letter"></p>
+
+</section>
+
+
+<!-- 📸 الصور -->
+<section class="section">
+
+<h2>📸 ذكرياتنا</h2>
+
+<div class="gallery">
+
+<img
+class="photo"
+src="photo1.jpg"
+alt="ذكرى 1"
+>
+
+<img
+class="photo"
+src="photo2.jpg"
+alt="ذكرى 2"
+>
+
+<img
+class="photo"
+src="photo3.jpg"
+alt="ذكرى 3"
+>
+
+<img
+class="photo"
+src="photo4.png"
+alt="ذكرى 4"
+>
+
+</div>
+
+</section>
+
+
+<!-- 🎵 الأغنية -->
+<section class="section">
+
+<h2>🎵 أغنيتنا</h2>
+
+<div class="music">
+
+<div class="music-icon">🎶</div>
+
+<p>معايا — بهاء سلطان ❤️</p>
+
+<audio
+id="music"
+controls
+preload="auto">
+
+<source src="song.mp3" type="audio/mpeg">
+
+</audio>
+
+</div>
+
+</section>
+
+
+<!-- 🤍 النهاية -->
+<section class="final">
+
+<div class="final-heart">🤍</div>
+
+<div class="final-date">
+12 / 12 / 2025
+</div>
+
+<h2>أول صفحة في حكايتنا…</h2>
+
+<p>وإن شاء الله عمرها ما تكون آخر صفحة. 🤍</p>
+
+<div class="final-heart">💞</div>
+
+</section>
+
+</main>
+
+
+<script>
+
+/* 🔐 كلمة السر */
+const PASSWORD = "12/12";
+
+
+/* 💌 الرسالة */
+const message = `إسلام ❤️
+
+من يوم 12/12/2025 وإنت بقيت جزء جميل من أيامي، ومن وقتها وأنا بحس إن وجودك في حياتي له معنى مختلف.
+
+مش عارفة الأيام الجاية هتخبيلنا إيه، بس عارفة إني عايزة أفضل أشوفك في كل تفاصيلها الحلوة.
+
+شكرًا على كل لحظة ضحكتني فيها، وكل مرة حسستني إني مهمة، وكل ذكرى صغيرة بقت كبيرة في قلبي.
+
+يمكن الكلام مش دايمًا يعرف يوصف اللي جوايا، بس الحقيقة البسيطة هي:
+
+أنا بحب وجودك في حياتي، وبحب قصتنا، ونفسي نكمّلها سوا ونفضل نضيف فيها ذكريات أحلى وأحلى.
+
+12/12/2025 ❤️
+
+أول يوم في حكايتنا... وإن شاء الله مش آخر فصل فيها. 💕`;
+
+
+/* 🔓 فتح الموقع */
+function unlock(){
+
+const password =
+document.getElementById("pass").value;
+
+if(password === PASSWORD){
+
+document.getElementById("login").style.display="none";
+
+document.getElementById("story").style.display="block";
+
+window.scrollTo(0,0);
+
+startTyping();
+
+showPhotos();
+
+createHearts();
+
+/* 🎵 تشغيل الأغنية بعد الضغط على Unlock */
+const music =
+document.getElementById("music");
+
+music.volume = 0.7;
+
+music.play().catch(function(){
+
+/* بعض المتصفحات تمنع التشغيل التلقائي */
+
+});
+
+}else{
+
+document.getElementById("err").textContent =
+"كلمة السر مش صحيحة ❤️";
+
+}
+
+}
+
+
+/* ⌨️ زر Enter */
+document.getElementById("pass")
+.addEventListener("keydown",function(e){
+
+if(e.key === "Enter"){
+unlock();
+}
+
+});
+
+
+/* ✍️ الكتابة حرف حرف */
+function startTyping(){
+
+const box =
+document.getElementById("loveMessage");
+
+box.innerHTML="";
+
+let i=0;
+
+const cursor =
+document.createElement("span");
+
+cursor.className="cursor";
+
+box.appendChild(cursor);
+
+function type(){
+
+if(i < message.length){
+
+cursor.before(
+document.createTextNode(
+message.charAt(i)
+)
+);
+
+i++;
+
+setTimeout(type,55);
+
+}else{
+
+setTimeout(function(){
+
+cursor.remove();
+
+},1200);
+
+}
+
+}
+
+type();
+
+}
+
+
+/* 📸 ظهور الصور */
+const photos =
+document.querySelectorAll(".photo");
+
+function showPhotos(){
+
+photos.forEach(function(photo,index){
+
+setTimeout(function(){
+
+photo.classList.add("show");
+
+},index*500);
+
+});
+
+}
+
+
+/* 🌸 ظهور الأقسام */
+const sections =
+document.querySelectorAll(".section");
+
+function revealSections(){
+
+sections.forEach(function(section){
+
+const rect =
+section.getBoundingClientRect();
+
+if(rect.top < window.innerHeight-80){
+
+section.classList.add("show");
+
+}
+
+});
+
+}
+
+window.addEventListener(
+"scroll",
+revealSections
+);
+
+
+/* ❤️ القلوب الطائرة */
+function createHearts(){
+
+setInterval(function(){
+
+const heart =
+document.createElement("div");
+
+heart.className="floating-heart";
+
+const hearts=[
+"❤️",
+"💗",
+"💖",
+"💕",
+"💞",
+"💓"
+];
+
+heart.innerHTML =
+hearts[
+Math.floor(
+Math.random()*hearts.length
+)
+];
+
+heart.style.left =
+Math.random()*100+"vw";
+
+heart.style.setProperty(
+"--move",
+(Math.random()*200-100)+"px"
+);
+
+heart.style.animationDuration =
+(5+Math.random()*5)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(function(){
+
+heart.remove();
+
+},10000);
+
+},700);
+
+}
+
+</script>
+
+</body>
+</html>
